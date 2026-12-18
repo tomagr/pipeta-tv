@@ -45,12 +45,15 @@ jobs:
           path: |
             app/build/reports/
             app/build/test-results/
-      - uses: codecov/codecov-action@v5
+      - name: Coverage badge
+        run: |
+          mkdir -p badges
+          node scripts/coverage-badge.js kover app/build/reports/kover/reportApp.xml "android coverage" > badges/coverage-android.json
+          echo "Android line coverage: $(cat badges/coverage-android.json)" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
         with:
-          files: app/build/reports/kover/reportApp.xml
-          flags: android
-          token: ${{ secrets.CODECOV_TOKEN }}
-          fail_ci_if_error: false
+          name: badge-android
+          path: badges/
 
   web:
     name: Web UI (lint, tests)
@@ -67,9 +70,37 @@ jobs:
         run: npm run lint
       - name: Unit tests and coverage
         run: npm run test:coverage
-      - uses: codecov/codecov-action@v5
+      - name: Coverage badge
+        run: |
+          mkdir -p badges
+          node scripts/coverage-badge.js lcov coverage/lcov.info "web coverage" > badges/coverage-web.json
+          echo "Web line coverage: $(cat badges/coverage-web.json)" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
         with:
-          files: coverage/lcov.info
-          flags: web
-          token: ${{ secrets.CODECOV_TOKEN }}
-          fail_ci_if_error: false
+          name: badge-web
+          path: badges/
+
+  # Publishes the coverage badges to the "badges" branch (read by shields.io in the README). Only for main.
+  badges:
+    name: Publish coverage badges
+    needs: [android, web]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: badge-*
+          merge-multiple: true
+          path: badges
+      - name: Push to the badges branch
+        run: |
+          cd badges
+          git init -q -b badges
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -q -m "Coverage badges for ${GITHUB_SHA::7}"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" badges

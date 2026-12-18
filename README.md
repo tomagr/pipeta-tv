@@ -7,7 +7,8 @@ Una app para Android TV / Google TV que pide leer un poquito antes de abrir YouT
 
 [![CI](https://github.com/tomagr/pipeta-tv/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/tomagr/pipeta-tv/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/tomagr/pipeta-tv/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/tomagr/pipeta-tv/actions/workflows/codeql.yml)
-[![codecov](https://codecov.io/gh/tomagr/pipeta-tv/graph/badge.svg)](https://codecov.io/gh/tomagr/pipeta-tv)
+[![Android coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/tomagr/pipeta-tv/badges/coverage-android.json)](https://github.com/tomagr/pipeta-tv/actions/workflows/ci.yml)
+[![Web coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/tomagr/pipeta-tv/badges/coverage-web.json)](https://github.com/tomagr/pipeta-tv/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 [![Kotlin](https://img.shields.io/badge/Kotlin-1.9-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org)
@@ -106,7 +107,7 @@ npm run test:coverage   # con cobertura y mínimos
 
 Para ver las pantallas en el navegador: `cd app/src/main/assets && python3 -m http.server`, y abrí `challenge.html` o `settings.html` (traen un stub del puente con Android).
 
-Cada push a `main` y cada pull request corren en GitHub Actions: ktlint, Android Lint, los tests de Kotlin y de JS con cobertura (subida a Codecov), el build del APK (queda como artefacto) y el análisis de seguridad de CodeQL.
+Cada push a `main` y cada pull request corren en GitHub Actions: ktlint, Android Lint, los tests de Kotlin y de JS con cobertura (publicada como badge en la rama `badges`), el build del APK (queda como artefacto) y el análisis de seguridad de CodeQL.
 
 ## Licencia
 
