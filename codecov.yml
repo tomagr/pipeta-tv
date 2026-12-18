@@ -1,0 +1,15 @@
+coverage:
+  status:
+    project:
+      default:
+        target: 90%
+    patch:
+      default:
+        target: 80%
+flags:
+  android:
+    paths: [app/src/main/java/]
+  web:
+    paths: [app/src/main/assets/]
+comment:
+  layout: "reach, diff, flags, files"

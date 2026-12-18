@@ -1,0 +1,14 @@
+/* Splash al abrir: el ícono aparece en el centro, crece hasta tapar toda la pantalla y se funde a blanco. */
+#splash { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: var(--bg, #fbf7ee); overflow: hidden; pointer-events: none; }
+#splash .face {
+  width: 26vh; height: 26vh; border-radius: 6vh; background: center / cover no-repeat;
+  box-shadow: 0 1.2vh 0 rgba(0,0,0,.08), 0 2vh 5vh rgba(0,0,0,.12);
+  animation: splash-pop .55s cubic-bezier(.34,1.56,.64,1) both, splash-grow .85s cubic-bezier(.7,0,.84,0) .9s forwards;
+}
+#splash::after { content: ''; position: absolute; inset: 0; background: #fff; opacity: 0; animation: splash-white .4s ease-out 1.65s forwards; }
+#splash.done { animation: splash-out .45s ease-in forwards; }
+@keyframes splash-pop { from { transform: scale(.2); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes splash-grow { to { transform: scale(12); border-radius: 0; box-shadow: none; } }
+@keyframes splash-white { to { opacity: 1; } }
+@keyframes splash-out { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { #splash .face { animation: splash-pop .2s both; } #splash::after { animation-delay: .5s; } }

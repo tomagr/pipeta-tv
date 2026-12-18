@@ -1,0 +1,18 @@
+/* Tema "Álbum de fotos": papel de cuaderno, fotos tipo polaroid con cinta. Va después de style.css y settings.css. */
+:root { --bg:#fbf7ee; --card:#fffdf8; --ink:#2f3a4a; --ink-2:#5b6575; --edge:#e3d9c6; --line:#e9e1cf; --accent:#2f7fd8; --accent-deep:#1d5da6; --accent-bg:#e3effc; --sun:#ffcf33; --sun-deep:#e0a800; }
+body.kid { background:
+  linear-gradient(90deg, transparent 7.5vw, rgba(229,72,77,.35) 7.5vw, rgba(229,72,77,.35) calc(7.5vw + 2px), transparent 0),
+  repeating-linear-gradient(180deg, transparent 0 5.6vh, rgba(47,127,216,.16) 5.6vh calc(5.6vh + 2px)), var(--bg); }
+.prompt { background: transparent; box-shadow: none; padding: 1vh 2vw; color: var(--ink);
+  background-image: linear-gradient(transparent 70%, rgba(255,207,51,.55) 70%); }
+.task { background: var(--accent); color: #fff; transform: rotate(-1.5deg); }
+.photo { padding: 1.4vh 1.4vh 6vh; border-radius: .6vh; box-shadow: 0 1vh 2.5vh rgba(47,58,74,.18); position: relative; }
+.photo img { border-radius: .3vh; }
+.photo:nth-child(1) { transform: rotate(-3deg); } .photo:nth-child(2) { transform: rotate(2deg); } .photo:nth-child(3) { transform: rotate(-1.5deg); }
+.photo::before { content:''; position:absolute; top:-1.6vh; left:50%; width:12vh; height:3.4vh; transform:translateX(-50%) rotate(-3deg); background: rgba(255,207,51,.75); }
+.photo.focus { transform: rotate(0) scale(1.08); }
+.opt, .tile { border-radius: 1vh; box-shadow: 0 1vh 2vh rgba(47,58,74,.15); }
+.btn.big { background: var(--accent); box-shadow: 0 1vh 0 var(--accent-deep); }
+.side { background: #fffdf8; box-shadow: .4vh 0 0 var(--line); }
+.card { border-radius: 1.2vh; box-shadow: 0 1vh 2.5vh rgba(47,58,74,.10); }
+.seg button.on { background: var(--accent); }

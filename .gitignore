@@ -1,0 +1,23 @@
+.gradle/
+build/
+app/build/
+local.properties
+
+# Fotos de la familia: quedan solo en la tele, no en el repo
+app/src/main/assets/photos/
+# Ícono y banner con la foto de la familia
+app/src/main/res/drawable-xhdpi/
+# Fotos originales de la familia y su versión achicada: nunca al repo
+photos/
+photos-tv/
+# Ícono con la foto para las pantallas
+app/src/main/assets/brand/
+
+.DS_Store
+node_modules/
+coverage/
+
+# Herramientas locales de agentes: no son parte de la app
+.agents/
+skills-lock.json
+.DS_Store
