@@ -68,6 +68,35 @@ adb shell pm grant com.familia.pipetatv android.permission.WRITE_SECURE_SETTINGS
 
 It also works without that last permission: the button takes you to **Settings → Accessibility** to turn it on by hand.
 
+### ⚡ Quick setup with an AI coding agent
+
+Open this repo in [Claude Code](https://claude.com/claude-code), [OpenAI Codex](https://openai.com/codex) or any coding agent that can run shell commands, and paste:
+
+```text
+Set up Pipeta TV (this repo) on my Android TV / Google TV. Work step by step and tell me what you're doing.
+
+1. Check the prerequisites: JDK 17, the Android SDK and adb. If something is missing, tell me how to install it
+   on my OS (don't install system software without asking). Create local.properties with sdk.dir if needed.
+2. Build: ./gradlew assembleDebug. If it fails, read the error and fix the setup, not the app code.
+3. Connect to the TV: ask me for the IP and port shown in the TV's Settings → System → Developer options →
+   Wireless debugging (pair first with `adb pair` if the TV asks for a pairing code). Then `adb connect`.
+   Before sending anything to the TV, check that nobody is watching it
+   (`adb shell dumpsys activity activities | grep ResumedActivity`) and ask me if an app is playing.
+4. Install: adb install -r app/build/outputs/apk/debug/app-debug.apk
+   and grant: adb shell pm grant com.familia.pipetatv android.permission.WRITE_SECURE_SETTINGS
+5. Open the app on the TV and tell me to press "Turn on Pipeta TV", pick the apps to lock and the language.
+6. Optional, ask me first: family photos mode. Ask me for a local folder of photos and the kids' names and nicknames.
+   Pick 30–100 photos where something fun is happening, skip near-duplicates and any photo where someone isn't
+   fully dressed, resize them to 800 px, strip all metadata (GPS included), copy them to app/src/main/assets/photos/,
+   and write app/src/main/assets/photos/fotos.js following docs/fotos.example.js: one short, easy-to-read sentence
+   per photo in the game's language, using {key} placeholders for names. Show me 10 sentences to review,
+   then rebuild and reinstall.
+
+Never commit or push photos, names, nicknames, IP addresses or anything under photos/ or assets/brand/
+(they're in .gitignore; keep it that way). When done, run npm ci && npm test and ./gradlew testDebugUnitTest
+to confirm everything still passes, and give me a short summary.
+```
+
 ### Family photos (optional)
 
 1. Copy [`docs/fotos.example.js`](docs/fotos.example.js) to `app/src/main/assets/photos/fotos.js`.
