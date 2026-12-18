@@ -204,7 +204,7 @@ const { pct, readable, summarize, verdict } = Logic;
 const secs = (ms) => I18N.secs(I18N.lang, ms);
 
 function statsSection() {
-  let all = [];
+  let all;
   try { all = JSON.parse(Android.answers ? Android.answers() : '[]'); } catch { all = []; }
   const real = all.filter((a) => !a.trial);
   if (!real.length) {
