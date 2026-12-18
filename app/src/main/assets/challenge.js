@@ -13,7 +13,7 @@ setContentLang(I18N.lang);
 const U = (s) => (cfg.upper ? s.toLocaleUpperCase(I18N.locale) : s);
 const KNOWN = ['fotos', 'elegir', 'armar', 'voz'];
 let modes = cfg.modes.filter((m) => KNOWN.includes(m) && (m !== 'voz' || cfg.canListen));
-const PHOTOS = typeof FOTOS !== 'undefined' ? FOTOS : [];
+const PHOTOS = Logic.usablePhotos(typeof FOTOS !== 'undefined' ? FOTOS : []);
 const NICKS = typeof APODOS !== 'undefined' ? APODOS : {};
 // "{kid2} abraza a {kid1}" -> one random nickname per placeholder (APODOS lives in the local, untracked photos/fotos.js).
 const withNicks = (frase) => Logic.withNicks(frase, NICKS, pick);

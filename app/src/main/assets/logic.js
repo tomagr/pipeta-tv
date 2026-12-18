@@ -58,6 +58,9 @@ const Logic = (() => {
       .replace(/\bde el\b/g, 'del');
   }
 
+  /** Photos the game can use: a file name and a written sentence (the import script leaves new ones empty). */
+  const usablePhotos = (list) => (Array.isArray(list) ? list : []).filter((f) => f && f.archivo && typeof f.frase === 'string' && f.frase.trim());
+
   /** Placeholders shown readable in the panel: "{ana} salta" -> "Ana salta". */
   const readable = (frase) => String(frase).replace(/\{(\w+)\}/g, (_, k) => k.charAt(0).toUpperCase() + k.slice(1));
 
@@ -143,7 +146,7 @@ const Logic = (() => {
     return null;
   }
 
-  return { PRIZES, prizeOf, addPrize, collectionList, norm, lev, readingHits, readingPassed, withNicks, readable, keyWords, distractorPool, answerEntry, pct, median, secs, summarize, verdict, byItem, hardAndEasy, confusions, levelAdvice };
+  return { PRIZES, prizeOf, addPrize, collectionList, norm, lev, readingHits, readingPassed, withNicks, usablePhotos, readable, keyWords, distractorPool, answerEntry, pct, median, secs, summarize, verdict, byItem, hardAndEasy, confusions, levelAdvice };
 })();
 
 if (typeof module !== 'undefined') module.exports = Logic;

@@ -85,25 +85,37 @@ Set up Pipeta TV (this repo) on my Android TV / Google TV. Work step by step and
 4. Install: adb install -r app/build/outputs/apk/debug/app-debug.apk
    and grant: adb shell pm grant com.familia.pipetatv android.permission.WRITE_SECURE_SETTINGS
 5. Open the app on the TV and tell me to press "Turn on Pipeta TV", pick the apps to lock and the language.
-6. Optional, ask me first: family photos mode. Ask me for a local folder of photos and the kids' names and nicknames.
-   Pick 30–100 photos where something fun is happening, skip near-duplicates and any photo where someone isn't
-   fully dressed, resize them to 800 px, strip all metadata (GPS included), copy them to app/src/main/assets/photos/,
-   and write app/src/main/assets/photos/fotos.js following docs/fotos.example.js: one short, easy-to-read sentence
-   per photo in the game's language, using {key} placeholders for names. Show me 10 sentences to review,
-   then rebuild and reinstall.
+6. Ask me if I want to use my own family photos. If yes, ask for a local folder and the names and nicknames of
+   the people in them. Pick 30–100 photos where something fun is happening and leave out any photo where someone
+   isn't fully dressed (copy the chosen ones to a temporary folder), then run `npm run photos -- <that folder>`:
+   it resizes them, strips all metadata and lists them in app/src/main/assets/photos/fotos.js.
+   Fill in APODOS and write one short, easy-to-read sentence per photo in the game's language, using {key}
+   placeholders for names (see docs/fotos.example.js); look at each photo to describe what's happening and
+   ask me who is who when unsure. Show me 10 sentences to review, then rebuild and reinstall.
 
 Never commit or push photos, names, nicknames, IP addresses or anything under photos/ or assets/brand/
 (they're in .gitignore; keep it that way). When done, run npm ci && npm test and ./gradlew testDebugUnitTest
 to confirm everything still passes, and give me a short summary.
 ```
 
-### Family photos (optional)
+### 📷 Use your own family photos (optional)
 
-1. Copy [`docs/fotos.example.js`](docs/fotos.example.js) to `app/src/main/assets/photos/fotos.js`.
-2. Put your `.jpg` photos in that same folder (600–800 px is enough; strip the GPS location).
-3. Write one sentence per photo, with `{key}` where a name goes, and each person's nicknames in `APODOS`.
+The "Family photos" mode works with **your** photos: kids read a sentence about something that happened in your family and pick the right picture. One command imports them:
 
-The `photos/` folder is in `.gitignore`: your photos and your kids' names never end up in the repo. The same goes for `assets/brand/`, where you can put your own icon (`icono.png`), photo (`splash.jpg`) and sound (`splash.mp3`) for the welcome animation.
+```bash
+npm ci
+npm run photos -- ~/Pictures/family     # any folder (subfolders too): JPG, PNG, WebP, HEIC…
+```
+
+It fixes the rotation, resizes them to 800 px, **removes all metadata** (GPS location, camera, dates), skips duplicates and burst shots, gives them anonymous names and lists them in `app/src/main/assets/photos/fotos.js`. Then:
+
+1. Open `fotos.js` and put each person's nicknames in `APODOS` (for example `ana: ['Ana', 'Anita']`).
+2. Write one short sentence per photo, using `{ana}` where a name goes: `{ana} hugs {leo}`. Photos without a sentence are skipped, so you can go little by little (at least 3 are needed). See [`docs/fotos.example.js`](docs/fotos.example.js).
+3. Rebuild and install (`./gradlew assembleDebug` and `adb install -r …`).
+
+Run it again with more photos whenever you like: it only adds what's new and keeps your sentences. Or let an AI agent write the sentences for you with the prompt above.
+
+The photos folder is in `.gitignore`: your photos and your kids' names never end up in the repo. The same goes for `assets/brand/`, where you can put your own icon (`icono.png`), photo (`splash.jpg`) and sound (`splash.mp3`) for the welcome animation.
 
 ## How it works
 

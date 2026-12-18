@@ -153,3 +153,9 @@ test('prizes: one collectible per mode, added without touching the others', () =
   assert.deepEqual(L.collectionList({ armar: 3 }).map((p) => `${p.mode}:${p.n}`), ['fotos:0', 'elegir:0', 'armar:3', 'voz:0']);
   assert.equal(L.collectionList(undefined).length, 4);
 });
+
+test('usablePhotos: only photos with a file and a written sentence', () => {
+  const list = [{ archivo: 'a.jpg', frase: '{ana} salta' }, { archivo: 'b.jpg', frase: '' }, { archivo: 'c.jpg', frase: '   ' }, { frase: 'sin archivo' }, null, { archivo: 'd.jpg' }];
+  assert.deepEqual(L.usablePhotos(list).map((f) => f.archivo), ['a.jpg']);
+  assert.deepEqual(L.usablePhotos(undefined), []);
+});

@@ -9,11 +9,13 @@
   "scripts": {
     "test": "node --test test/*.test.js",
     "test:coverage": "mkdir -p coverage && node --test --experimental-test-coverage --test-coverage-include=app/src/main/assets/logic.js --test-coverage-include=app/src/main/assets/i18n.js --test-coverage-include=app/src/main/assets/content.js --test-coverage-lines=95 --test-coverage-branches=90 --test-coverage-functions=95 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info test/*.test.js",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "photos": "node scripts/import-photos.js"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
     "eslint": "^9.39.5",
-    "globals": "^15.15.0"
+    "globals": "^15.15.0",
+    "sharp": "^0.34.5"
   }
 }
