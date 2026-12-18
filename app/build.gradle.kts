@@ -1,6 +1,5 @@
 plugins {
     id("com.android.application")
-    id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlinx.kover")
     id("org.jlleitschuh.gradle.ktlint")
 }
@@ -22,7 +21,6 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlinOptions { jvmTarget = "17" }
     lint {
         abortOnError = true
         checkReleaseBuilds = false
@@ -39,6 +37,9 @@ dependencies {
     // Real org.json for JVM unit tests (Android's copy is stubbed off-device).
     testImplementation("org.json:json:20240303")
 }
+
+// AGP 9 compiles Kotlin itself (no kotlin-android plugin); target the same JVM as Java.
+kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) } }
 
 ktlint {
     version.set("1.3.1")
