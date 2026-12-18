@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- Pipeta TV default logo: an open book under a rising sun. -->
+  <rect width="120" height="120" rx="28" fill="#FF7A3D"/>
+  <path d="M14 96a46 46 0 0 1 92 0z" fill="#FFD23F"/>
+  <path d="M60 40c-10-6-22-7-32-4v48c10-3 22-2 32 4z" fill="#fff"/>
+  <path d="M60 40c10-6 22-7 32-4v48c-10-3-22-2-32 4z" fill="#fff"/>
+  <path d="M60 40v48" stroke="#2B2D42" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M35 47l17 3M35 57l17 3M35 67l17 3M68 50l17-3M68 60l17-3M68 70l17-3" stroke="#2B2D42" stroke-width="3" stroke-linecap="round"/>
+</svg>

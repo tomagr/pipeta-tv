@@ -73,7 +73,8 @@ function brandMark(sub) {
   img.className = 'brand-icon';
   img.alt = '';
   img.src = 'brand/icono.png';
-  img.onerror = () => img.replaceWith(h('span', { class: 'brand-icon brand-fallback' }, '📖'));
+  // Your own icon (brand/icono.png, kept out of git) if there is one, else the default logo.
+  img.onerror = () => { img.onerror = null; img.src = 'logo.svg'; };
   return h('div', { class: 'brand' }, img, h('div', { class: 'brand-text' }, h('b', {}, 'Pipeta TV'), sub ? h('small', {}, sub) : null));
 }
 function h(tag, attrs = {}, ...kids) {
