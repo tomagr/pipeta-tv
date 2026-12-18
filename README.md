@@ -100,7 +100,11 @@ to confirm everything still passes, and give me a short summary.
 
 ### 📷 Use your own family photos (optional)
 
-The "Family photos" mode works with **your** photos: kids read a sentence about something that happened in your family and pick the right picture. One command imports them:
+The "Family photos" mode works with **your** photos: kids read a sentence about something that happened in your family and pick the right picture.
+
+<img src="docs/screenshots/fotos.jpg" width="100%" alt="Family photos challenge: read the sentence about the family and pick the matching photo">
+
+One command imports them:
 
 ```bash
 npm ci
