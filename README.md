@@ -11,7 +11,7 @@ An Android TV / Google TV app that asks kids to read a bit before opening YouTub
 [![Web coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/tomagr/pipeta-tv/badges/coverage-web.json)](https://github.com/tomagr/pipeta-tv/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-[![Kotlin](https://img.shields.io/badge/Kotlin-2.5-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org)
+[![Kotlin](https://img.shields.io/badge/Kotlin-2.2-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org)
 [![Android TV](https://img.shields.io/badge/Android%20TV-8.0%2B%20(API%2026)-3DDC84?logo=android&logoColor=white)](https://developer.android.com/tv)
 [![ktlint](https://img.shields.io/badge/code%20style-ktlint-FF4081?logo=kotlin&logoColor=white)](https://pinterest.github.io/ktlint/)
 [![ESLint](https://img.shields.io/badge/lint-ESLint-4B32C3?logo=eslint&logoColor=white)](eslint.config.js)
