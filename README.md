@@ -2,8 +2,8 @@
 
 # 📖 Pipeta TV
 
-**Antes de ver la tele, un desafío de lectura.**
-Una app para Android TV / Google TV que pide leer un poquito antes de abrir YouTube, Netflix o lo que elijas.
+**A little reading challenge before TV time.**
+An Android TV / Google TV app that asks kids to read a bit before opening YouTube, Netflix or any app you choose.
 
 [![CI](https://github.com/tomagr/pipeta-tv/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/tomagr/pipeta-tv/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/tomagr/pipeta-tv/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/tomagr/pipeta-tv/actions/workflows/codeql.yml)
@@ -18,97 +18,97 @@ Una app para Android TV / Google TV que pide leer un poquito antes de abrir YouT
 [![Dependabot](https://img.shields.io/badge/Dependabot-on-025E8C?logo=dependabot&logoColor=white)](.github/dependabot.yml)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-<img src="docs/screenshots/elegir.jpg" width="49%" alt="Desafío: leé y elegí el dibujo"> <img src="docs/screenshots/premio.jpg" width="49%" alt="Premio por ganar el desafío: un búho">
+<img src="docs/screenshots/elegir.jpg" width="49%" alt="Challenge: read the sentence and pick the matching picture"> <img src="docs/screenshots/premio.jpg" width="49%" alt="Prize for winning the challenge: an owl">
 
 </div>
 
-## Qué hace
+## What it does
 
-Cuando el chico abre una app bloqueada, Pipeta TV se pone adelante con un desafío corto. Si lo resuelve gana el premio de ese modo de juego para su colección y la tele queda libre el tiempo que configures; si no, viene otro.
+When a kid opens a locked app, Pipeta TV steps in with a short challenge. Solve it and they win that game mode's prize for their collection, and the TV stays unlocked for as long as you set; miss it and another one comes up.
 
-| Modo | Cómo se juega | Premio |
+| Mode | How it's played | Prize |
 |---|---|---|
-| 📖 **Leer y elegir** | Lee una palabra o una frase y elige el dibujo que corresponde. | 🦉 búho |
-| 🔤 **Armar la palabra** | Escucha una palabra y la arma tocando letras. | 🧩 pieza |
-| 🎤 **Leer en voz alta** | Lee una frase al micrófono del control; se marca cada palabra que dijo bien. | 🦜 loro |
-| 📷 **Fotos de la familia** | Lee una frase sobre una foto de la familia y elige cuál es. Las fotos son tuyas y nunca salen de tu compu y tu tele. | 💖 corazón |
+| 📖 **Read and pick** | Read a word or a sentence and pick the matching picture. | 🦉 owl |
+| 🔤 **Spell the word** | Listen to a word and spell it by picking letters. | 🧩 puzzle piece |
+| 🎤 **Read out loud** | Read a sentence into the remote's microphone; each word read correctly lights up. | 🦜 parrot |
+| 📷 **Family photos** | Read a sentence about a family photo and pick the right one. The photos are yours and never leave your computer and your TV. | 💖 heart |
 
-Todo se maneja con el control remoto (flechas y OK) y la tele lee en voz alta las consignas.
+Everything works with the remote (arrows and OK), and the TV reads the instructions out loud.
 
-<img src="docs/screenshots/armar.jpg" width="100%" alt="Desafío: escuchá y armá la palabra">
+<img src="docs/screenshots/armar.jpg" width="100%" alt="Challenge: listen and spell the word">
 
-### 🌐 Idiomas
+### 🌐 Languages
 
-Español, English, Português, Français, Deutsch e Italiano: los textos, las palabras y frases del juego, la voz y el micrófono. Arranca en el idioma de la tele (o en español) y se cambia desde el panel. Las traducciones están en [`i18n.js`](app/src/main/assets/i18n.js) y las palabras en [`content.js`](app/src/main/assets/content.js); un test verifica que todos los idiomas tengan las mismas claves.
+Spanish, English, Portuguese, French, German and Italian: the texts, the game's words and sentences, the voice and the microphone. It starts in the TV's language (or Spanish) and can be changed from the parent panel. Translations live in [`i18n.js`](app/src/main/assets/i18n.js) and the game words in [`content.js`](app/src/main/assets/content.js); a test checks that every language has the same keys.
 
-## Para los adultos
+## For grown-ups
 
-<img src="docs/screenshots/panel.jpg" width="100%" alt="Panel de control parental con estadísticas">
+<img src="docs/screenshots/panel.jpg" width="100%" alt="Parent panel with reading stats">
 
-- **Qué se bloquea:** elegís las apps, cuántos desafíos hacen falta y cuánto tiempo queda libre la tele.
-- **Modo adultos:** un botón deja la tele libre 3 horas sin desafíos y se vuelve a activar sola.
-- **Cómo viene leyendo:** cada respuesta queda guardada **solo en la tele**, y el panel muestra el porcentaje de aciertos a la primera por modo, los últimos 14 días, las palabras que más le cuestan y las que le salen fácil, las letras que confunde al armar palabras y un consejo para subir o bajar el nivel.
-- **PIN opcional** para entrar a la configuración.
-- **Atajos:** <kbd>↑</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>↓</kbd> da el desafío por bueno (por ejemplo después de escucharlo leer), sin sumar premio.
+- **What gets locked:** pick the apps, how many challenges are needed and how long the TV stays unlocked.
+- **Grown-up mode:** one button unlocks the TV for 3 hours with no challenges, then it locks again by itself.
+- **How reading is going:** every answer is stored **only on the TV**, and the panel shows the first-try rate per mode, the last 14 days, the hardest and easiest words, the letters mixed up while spelling, and a suggestion to raise or lower the level.
+- **Optional PIN** to open the settings.
+- **Shortcuts:** <kbd>↑</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>↓</kbd> approves the current challenge (for example after hearing them read it), without awarding a prize.
 
-<img src="docs/screenshots/estadisticas.jpg" width="100%" alt="Lo que más le cuesta, lo que le sale fácil y las letras que confunde">
+<img src="docs/screenshots/estadisticas.jpg" width="100%" alt="Hardest and easiest words, and letters mixed up while spelling">
 
-## Instalación
+## Installation
 
-Necesitás una tele con Android TV o Google TV, la [depuración inalámbrica](https://developer.android.com/tools/adb#connect-to-a-device-over-wi-fi) activada y el SDK de Android con JDK 17.
+You need an Android TV or Google TV with [wireless debugging](https://developer.android.com/tools/adb#connect-to-a-device-over-wi-fi) turned on, and the Android SDK with JDK 17.
 
 ```bash
 ./gradlew assembleDebug
-adb connect <ip-de-la-tele>:<puerto>
+adb connect <tv-ip>:<port>
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 
-# Permite que el botón "Activar Pipeta TV" encienda el servicio de accesibilidad sin pasar por los ajustes
+# Lets the "Turn on Pipeta TV" button enable the accessibility service without going through Settings
 adb shell pm grant com.familia.pipetatv android.permission.WRITE_SECURE_SETTINGS
 ```
 
-Sin ese último permiso funciona igual: el botón te lleva a **Ajustes → Accesibilidad** para activarlo a mano.
+It also works without that last permission: the button takes you to **Settings → Accessibility** to turn it on by hand.
 
-### Fotos de la familia (opcional)
+### Family photos (optional)
 
-1. Copiá [`docs/fotos.example.js`](docs/fotos.example.js) a `app/src/main/assets/photos/fotos.js`.
-2. Poné tus fotos `.jpg` en esa misma carpeta (unos 600–800 px alcanzan; sacales la ubicación GPS).
-3. Escribí una frase por foto con `{clave}` donde va el nombre y los apodos de cada uno en `APODOS`.
+1. Copy [`docs/fotos.example.js`](docs/fotos.example.js) to `app/src/main/assets/photos/fotos.js`.
+2. Put your `.jpg` photos in that same folder (600–800 px is enough; strip the GPS location).
+3. Write one sentence per photo, with `{key}` where a name goes, and each person's nicknames in `APODOS`.
 
-La carpeta `photos/` está en `.gitignore`: tus fotos y los nombres de tus chicos nunca se suben al repo. Lo mismo pasa con `assets/brand/`, donde podés poner un ícono (`icono.png`), una foto (`splash.jpg`) y un sonido (`splash.mp3`) propios para la animación de bienvenida.
+The `photos/` folder is in `.gitignore`: your photos and your kids' names never end up in the repo. The same goes for `assets/brand/`, where you can put your own icon (`icono.png`), photo (`splash.jpg`) and sound (`splash.mp3`) for the welcome animation.
 
-## Cómo funciona
+## How it works
 
 ```
 GateService (AccessibilityService)
-   └─ ve que se abrió una app bloqueada y la tele no está libre
+   └─ sees a locked app open while the TV isn't unlocked
       └─ ChallengeActivity ── WebView ── challenge.html / challenge.js
-            └─ el desafío sale bien → Prefs.unlock() → vuelve a abrir la app
-SettingsActivity ── WebView ── settings.html / settings.js (panel, estadísticas)
+            └─ challenge solved → Prefs.unlock() → reopens the app
+SettingsActivity ── WebView ── settings.html / settings.js (panel, stats)
 ```
 
-- **Android (Kotlin):** el servicio que vigila las apps, las pantallas WebView, el reconocimiento de voz, la voz (TTS) y el registro de respuestas (`Answers.kt`). Las reglas puras (tiempos de desbloqueo, configuración por defecto, cómo se junta lo que escuchó el micrófono) están en [`Rules.kt`](app/src/main/java/com/familia/pipetatv/Rules.kt).
-- **Interfaz (HTML/CSS/JS sin frameworks):** las pantallas viven en `app/src/main/assets`. La lógica sin DOM (comparar lo leído, elegir fotos distractoras sin palabras en común, las estadísticas) está en [`logic.js`](app/src/main/assets/logic.js).
-- **Privacidad:** no hay internet ni analytics. Las respuestas quedan en el almacenamiento privado de la app en la tele.
+- **Android (Kotlin):** the service that watches apps, the WebView screens, speech recognition, text-to-speech and the answer log (`Answers.kt`). The pure rules (unlock times, default settings, joining what the microphone heard) live in [`Rules.kt`](app/src/main/java/com/familia/pipetatv/Rules.kt).
+- **UI (HTML/CSS/JS, no frameworks):** the screens live in `app/src/main/assets`. The DOM-free logic (checking what was read, picking distractor photos with no words in common, the stats) is in [`logic.js`](app/src/main/assets/logic.js).
+- **Privacy:** no internet, no analytics. Answers stay in the app's private storage on the TV.
 
-## Desarrollo
+## Development
 
 ```bash
-# Interfaz web
+# Web UI
 npm ci
 npm run lint            # ESLint
 npm test                # tests (node:test)
-npm run test:coverage   # con cobertura y mínimos
+npm run test:coverage   # with coverage thresholds
 
 # Android
-./gradlew ktlintCheck lintDebug           # estilo y Android Lint
-./gradlew testDebugUnitTest koverVerifyApp # tests JUnit y cobertura mínima
+./gradlew ktlintCheck lintDebug            # style and Android Lint
+./gradlew testDebugUnitTest koverVerifyApp # JUnit tests and minimum coverage
 ./gradlew assembleDebug
 ```
 
-Para ver las pantallas en el navegador: `cd app/src/main/assets && python3 -m http.server`, y abrí `challenge.html` o `settings.html` (traen un stub del puente con Android).
+To preview the screens in a browser: `cd app/src/main/assets && python3 -m http.server`, then open `challenge.html` or `settings.html` (they include a stub of the Android bridge).
 
-Cada push a `main` y cada pull request corren en GitHub Actions: ktlint, Android Lint, los tests de Kotlin y de JS con cobertura (publicada como badge en la rama `badges`), el build del APK (queda como artefacto) y el análisis de seguridad de CodeQL.
+Every push to `main` and every pull request runs on GitHub Actions: ktlint, Android Lint, the Kotlin and JS tests with coverage (published as badges on the `badges` branch), the APK build (kept as an artifact) and CodeQL security analysis.
 
-## Licencia
+## License
 
 [MIT](LICENSE)
