@@ -7,8 +7,8 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node --test test/",
-    "test:coverage": "mkdir -p coverage && node --test --experimental-test-coverage --test-coverage-include=app/src/main/assets/logic.js --test-coverage-include=app/src/main/assets/i18n.js --test-coverage-include=app/src/main/assets/content.js --test-coverage-lines=95 --test-coverage-branches=90 --test-coverage-functions=95 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info test/",
+    "test": "node --test test/*.test.js",
+    "test:coverage": "mkdir -p coverage && node --test --experimental-test-coverage --test-coverage-include=app/src/main/assets/logic.js --test-coverage-include=app/src/main/assets/i18n.js --test-coverage-include=app/src/main/assets/content.js --test-coverage-lines=95 --test-coverage-branches=90 --test-coverage-functions=95 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info test/*.test.js",
     "lint": "eslint ."
   },
   "devDependencies": {
