@@ -45,7 +45,7 @@ jobs:
           path: |
             app/build/reports/
             app/build/test-results/
-      - uses: codecov/codecov-action@v5
+      - uses: codecov/codecov-action@v7
         with:
           files: app/build/reports/kover/reportApp.xml
           flags: android
@@ -67,7 +67,7 @@ jobs:
         run: npm run lint
       - name: Unit tests and coverage
         run: npm run test:coverage
-      - uses: codecov/codecov-action@v5
+      - uses: codecov/codecov-action@v7
         with:
           files: coverage/lcov.info
           flags: web
