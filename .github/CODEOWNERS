@@ -6,3 +6,7 @@
 /app/build.gradle.kts @tomagr
 /build.gradle.kts @tomagr
 /gradle/ @tomagr
+/.gitignore @tomagr
+/package.json @tomagr
+/package-lock.json @tomagr
+/eslint.config.js @tomagr

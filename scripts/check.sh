@@ -1,10 +1,11 @@
 #!/bin/bash
-# Checks rápidos de la UI web (los mismos de la CI): lint + tests. Android (gradle) no entra: baja dependencias y tarda.
+# Sale 0 si todo pasó, 3 si pasó pero salteó checks (no cachear), otro si algo falló.
+# Checks rápidos de la UI web lint + tests (la CI además exige cobertura con test:coverage). Android (gradle) no entra: baja dependencias y tarda.
 set -u
 cd "$(dirname "$0")/.." || exit 1
 if [ ! -d node_modules ]; then
-  echo "check.sh: falta node_modules; corré 'npm ci' (lo que usa la CI) y reintentá. No instalo a ciegas." >&2
-  exit 1
+  echo "SALTEADO: falta node_modules, no corrí ningún check (npm ci)"
+  exit 3
 fi
 fails=()
 npm run lint || fails+=("npm run lint")

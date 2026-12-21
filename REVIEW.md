@@ -13,4 +13,4 @@ Cada hallazgo Important cita archivo y línea y explica cómo falla. Sin evidenc
 
 Saltear: `package-lock.json`, `build/`, archivos generados, y lo que ya chequean la CI (ktlint, Android Lint, ESLint, tests y umbrales de cobertura).
 
-Style and naming are a Nit. Report five of those at most.
+Estilo y nombres son Nit. Reportá cinco como máximo.
