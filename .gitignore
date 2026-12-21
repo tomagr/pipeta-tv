@@ -21,3 +21,6 @@ coverage/
 .agents/
 skills-lock.json
 .DS_Store
+
+# Config local de Claude Code
+.claude/settings.local.json

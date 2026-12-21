@@ -1,0 +1,12 @@
+/.github/ @tomagr
+/.claude/ @tomagr
+/scripts/check.sh @tomagr
+/REVIEW.md @tomagr
+/app/src/main/AndroidManifest.xml @tomagr
+/app/build.gradle.kts @tomagr
+/build.gradle.kts @tomagr
+/gradle/ @tomagr
+/.gitignore @tomagr
+/package.json @tomagr
+/package-lock.json @tomagr
+/eslint.config.js @tomagr
