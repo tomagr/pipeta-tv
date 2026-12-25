@@ -35,7 +35,7 @@ android {
 dependencies {
     testImplementation("junit:junit:4.13.2")
     // Real org.json for JVM unit tests (Android's copy is stubbed off-device).
-    testImplementation("org.json:json:20240303")
+    testImplementation("org.json:json:20261213")
 }
 
 // AGP 9 compiles Kotlin itself (no kotlin-android plugin); target the same JVM as Java.
