@@ -21,6 +21,13 @@ object Rules {
         return from + minutes * MINUTE
     }
 
+    /** Whether opening [pkg] asks for a challenge. "enabled" is the parent's on/off switch; configs without it count as on. */
+    fun shouldGate(cfg: JSONObject, pkg: String, unlocked: Boolean): Boolean {
+        if (unlocked || !cfg.optBoolean("enabled", true)) return false
+        val blocked = cfg.getJSONArray("blocked")
+        return (0 until blocked.length()).any { blocked.getString(it) == pkg }
+    }
+
     /** Streaming-looking apps blocked out of the box. */
     fun defaultBlocked(apps: List<AppInfo>): List<String> =
         apps.filter { a -> DEFAULT_KEYWORDS.any { k -> a.pkg.contains(k, true) || a.label.contains(k, true) } }.map { it.pkg }

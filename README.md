@@ -48,6 +48,7 @@ Spanish, English, Portuguese, French, German and Italian: the texts, the game's 
 - **What gets locked:** pick the apps, how many challenges are needed and how long the TV stays unlocked.
 - **Grown-up mode:** one button unlocks the TV for 3 hours with no challenges, then it locks again by itself.
 - **How reading is going:** every answer is stored **only on the TV**, and the panel shows the first-try rate per mode, the last 14 days, the hardest and easiest words, the letters mixed up while spelling, and a suggestion to raise or lower the level.
+- **On/off switch:** turn Pipeta TV off and it stays off, even after a reboot, until you turn it on again. Handy for a TV at the grandparents' house.
 - **Optional PIN** to open the settings.
 - **Shortcuts:** <kbd>↑</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>↓</kbd> approves the current challenge (for example after hearing them read it), without awarding a prize.
 

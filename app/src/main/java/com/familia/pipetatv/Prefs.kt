@@ -46,11 +46,6 @@ object Prefs {
         sp(c).edit().putString("config", json).apply()
     }
 
-    fun blocked(c: Context): Set<String> {
-        val arr = config(c).getJSONArray("blocked")
-        return (0 until arr.length()).map { arr.getString(it) }.toSet()
-    }
-
     fun unlockedUntil(c: Context) = sp(c).getLong("unlockedUntil", 0)
 
     fun isUnlocked(c: Context) = System.currentTimeMillis() < unlockedUntil(c)

@@ -42,7 +42,7 @@ class GateService : AccessibilityService() {
 
     private fun gate(pkg: String) {
         if (pkg == packageName) return
-        if (pkg !in Prefs.blocked(this) || Prefs.isUnlocked(this)) return
+        if (!Rules.shouldGate(Prefs.config(this), pkg, Prefs.isUnlocked(this))) return
         val now = SystemClock.elapsedRealtime()
         if (now - lastLaunch < 1500) return
         lastLaunch = now

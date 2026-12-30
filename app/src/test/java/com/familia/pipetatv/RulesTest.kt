@@ -27,6 +27,15 @@ class RulesTest {
         assertEquals(now + 60 * minute, Rules.adultModeEnd(now, now - minute, 60, extend = true), "expired time is not extended")
     }
 
+    @Test fun `only blocked apps ask for a challenge, and only while Pipeta TV is on and the TV is locked`() {
+        val cfg = JSONObject().put("blocked", JSONArray(listOf("a.b")))
+        assertTrue("configs saved before the switch existed count as on", Rules.shouldGate(cfg, "a.b", unlocked = false))
+        assertFalse(Rules.shouldGate(cfg, "c.d", unlocked = false))
+        assertFalse(Rules.shouldGate(cfg, "a.b", unlocked = true))
+        assertFalse(Rules.shouldGate(cfg.put("enabled", false), "a.b", unlocked = false))
+        assertTrue(Rules.shouldGate(cfg.put("enabled", true), "a.b", unlocked = false))
+    }
+
     @Test fun `streaming apps are blocked by default, matched by package or label`() {
         val apps =
             listOf(

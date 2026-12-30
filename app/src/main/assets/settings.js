@@ -16,6 +16,25 @@ I18N.set(I18N.resolve(st.cfg.lang, (navigator.language || '').slice(0, 2)));
 // The PIN is optional: cfg.pinOn turns it on from the panel's Security section.
 const pinOn = () => !!st.cfg.pinOn && st.hasPin;
 let authed = false;
+// Off is a saved setting, so it survives reboots; the accessibility service itself stays on.
+const gateOn = () => st.serviceOn && st.cfg.enabled !== false;
+
+function turnOn() {
+  st.cfg.enabled = true;
+  Android.save(JSON.stringify(st.cfg));
+  Android.lockNow();
+  const active = Android.openA11y();
+  window.refresh();
+  if (active) toast(t('action.activated'));
+}
+
+function turnOff() {
+  st.cfg.enabled = false;
+  Android.lockNow(); // ends grown-up mode, so nothing is left running when it is turned on again
+  Android.save(JSON.stringify(st.cfg));
+  window.refresh();
+  toast(t('gate.off'));
+}
 
 function render(...els) {
   const keep = Nav.current && Nav.current.dataset.id;
@@ -174,27 +193,30 @@ const MODE_ICO = [['fotos', '📷'], ['elegir', '📖'], ['armar', '🔤'], ['vo
 // [key, icon, title, description] in the current language
 const modes = () => MODE_ICO.map(([k, ico]) => [k, ico, t('mode.' + k), t(`mode.${k}.desc`)]);
 
+function gateStatus() {
+  if (gateOn()) return ['🛡️', t('gate.on'), t('gate.onSub'), 'good'];
+  return st.cfg.enabled === false ? ['💤', t('gate.off'), t('gate.offSub'), ''] : ['⚠️', t('gate.off'), t('gate.offSub'), 'bad'];
+}
+
 function sidebar() {
+  const on = gateOn();
   return h('aside', { class: 'side' },
     brandMark(t('brand.sub')),
     h('div', { class: 'status-list' },
-      st.serviceOn
-        ? stat(['🛡️', t('gate.on'), t('gate.onSub'), 'good'])
-        : stat(['⚠️', t('gate.off'), t('gate.offSub'), 'bad']),
-      stat(unlockStatus()),
+      stat(gateStatus()),
+      on ? stat(unlockStatus()) : null,
       h('div', { class: 'stat collection-stat' }, h('div', { class: 'ico' }, '🏆'),
         h('div', {}, h('b', {}, t('collection')),
           h('span', { class: 'prize-row' }, Logic.collectionList(st.prizes).map((p) => h('span', { title: t(`prize.${p.mode}.many`) }, `${p.ico} ${p.n}`)))))),
     h('div', { class: 'actions' },
-      st.adultMode && st.unlocked
+      !on ? action('power', '🛡️', t('action.activate'), turnOn, true) : st.adultMode && st.unlocked
         ? h('div', { class: 'adult-row' },
           action('adult-more', '➕', t('adult.more'), () => adult(60, true, t('adult.moreToast'))),
           action('adult-off', '🔒', t('adult.off'), () => { Android.lockNow(); window.refresh(); toast(t('adult.offToast')); }))
-        : action('adult', '🛋️', t('adult.on'), () => adult(180, false, t('adult.onToast')), st.serviceOn),
-      st.serviceOn ? null : action('a11y', '🛡️', t('action.activate'), () => { if (Android.openA11y()) { window.refresh(); toast(t('action.activated')); } }, true),
+        : action('adult', '🛋️', t('adult.on'), () => adult(180, false, t('adult.onToast')), true),
       action('test', '▶', t('action.test'), () => Android.test('')),
-      st.unlocked && !st.adultMode ? action('lock', '🔒', t('action.lock'), () => { Android.lockNow(); st.unlocked = false; panel(); toast(t('action.locked')); }) : null,
-      pinOn() ? action('pin', '🔑', t('action.changePin'), () => newPin({ onCancel: panel })) : null));
+      on && st.unlocked && !st.adultMode ? action('lock', '🔒', t('action.lock'), () => { Android.lockNow(); st.unlocked = false; panel(); toast(t('action.locked')); }) : null,
+      on ? action('power', '💤', t('action.turnOff'), turnOff) : null));
 }
 
 // ---- Stats: built from every answer the challenge logged (Answers.kt). Parent "Probar" runs don't count. ----
@@ -340,7 +362,9 @@ function settings() {
           if (!v) { c.pinOn = false; return save(t('pin.offToast')); }
           if (st.hasPin) { c.pinOn = true; return save(t('pin.onToast')); }
           newPin({ onCancel: panel, onSaved: () => { c.pinOn = true; save(t('pin.onToast')); } });
-        }))),
+        }),
+        pinOn() ? h('div', { class: 'checks' }, h('button', { class: 'check try', 'data-f': true, 'data-id': 'pin', onclick: () => newPin({ onCancel: panel }) },
+          h('span', { class: 'ico' }, '🔑'), t('action.changePin'))) : null)),
 
     section(t('sec.shortcuts'),
       h('div', { class: 'keys' },
