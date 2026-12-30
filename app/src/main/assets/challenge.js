@@ -3,6 +3,7 @@ if (!window.Android) {
   window.Android = {
     config: () => JSON.stringify({ count: 2, minutes: 60, modes: ['fotos', 'elegir', 'armar', 'voz'], upper: true, level: 2, prizes: { fotos: 4, elegir: 7, armar: 2, voz: 1 }, canListen: false }),
     say: (t) => console.log('say:', t), listen() {}, stopListen() {}, prize() {},
+    sayThen: (t, id) => { console.log('say:', t); setTimeout(() => window.onSaid(id), 1500); },
     done: () => console.log('DONE'), home: () => console.log('HOME'), logAnswer: (j) => console.log('answer', j),
   };
 }
@@ -118,6 +119,25 @@ function confetti(main) {
   }
 }
 
+// Says `text` and calls `then` once the voice has finished, but not before `minMs` (time to see the screen).
+// MAX_SPEECH_MS keeps the game going if the voice engine never reports back.
+const MAX_SPEECH_MS = 12000;
+let sayId = 0;
+window.onSaid = () => {};
+function sayThen(text, minMs, then) {
+  const id = `then-${++sayId}`;
+  const start = Date.now();
+  let ended = false;
+  const end = () => {
+    if (ended) return;
+    ended = true;
+    setTimeout(then, Math.max(400, minMs - (Date.now() - start)));
+  };
+  window.onSaid = (said) => { if (said === id) end(); };
+  setTimeout(end, MAX_SPEECH_MS);
+  Android.sayThen(text, id);
+}
+
 // An adult approving with ↑↑↓↓ (skipped) still counts toward unlocking, but wins no prize.
 function win({ skipped = false } = {}) {
   if (busy) return;
@@ -143,21 +163,19 @@ function win({ skipped = false } = {}) {
   $('#partySub').textContent = (skipped ? '' : wonText) + following;
   $('#party').classList.add('show');
   if (!skipped) confetti(prize.ico);
-  Android.say(skipped ? msg : `${msg} ${wonText}`);
-  setTimeout(() => {
+  sayThen(skipped ? msg : `${msg} ${wonText}`, 2200, () => {
     $('#party').classList.remove('show');
     if (done >= cfg.count) {
       $('#partyBig').textContent = '🍿';
       $('#partyMsg').textContent = t('win.enjoy');
       $('#partySub').textContent = unlockText();
       $('#party').classList.add('show');
-      Android.say(`${t('win.enjoy')} ${unlockText()}`);
-      setTimeout(() => Android.done(), 2600);
+      sayThen(`${t('win.enjoy')} ${unlockText()}`, 2600, () => Android.done());
     } else {
       busy = false;
       next();
     }
-  }, 2200);
+  });
 }
 
 function oops(after = 3500) {

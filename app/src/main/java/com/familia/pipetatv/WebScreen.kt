@@ -5,6 +5,7 @@ import android.app.Activity
 import android.graphics.Color
 import android.os.Bundle
 import android.speech.tts.TextToSpeech
+import android.speech.tts.UtteranceProgressListener
 import android.util.Log
 import android.view.KeyEvent
 import android.view.WindowManager
@@ -54,6 +55,7 @@ abstract class WebScreen : Activity() {
                 if (status == TextToSpeech.SUCCESS) {
                     applyVoiceLanguage()
                     tts?.setSpeechRate(0.85f)
+                    tts?.setOnUtteranceProgressListener(speechListener)
                     ttsReady = true
                 }
             }
@@ -72,9 +74,23 @@ abstract class WebScreen : Activity() {
         tts?.stop()
     }
 
-    fun say(text: String) {
-        if (ttsReady) tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "pipetatv")
+    fun say(text: String, id: String = "pipetatv") {
+        val queued = ttsReady && tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, id) == TextToSpeech.SUCCESS
+        if (!queued) onSpeechEnd(id)
     }
+
+    /** The voice finished (or could not say) the text passed to [say] with this id. May run off the main thread. */
+    protected open fun onSpeechEnd(id: String) {}
+
+    private val speechListener =
+        object : UtteranceProgressListener() {
+            override fun onStart(id: String) {}
+
+            override fun onDone(id: String) = onSpeechEnd(id)
+
+            @Deprecated("Deprecated in Java")
+            override fun onError(id: String) = onSpeechEnd(id)
+        }
 
     fun js(code: String) = runOnUiThread { web.evaluateJavascript(code, null) }
 

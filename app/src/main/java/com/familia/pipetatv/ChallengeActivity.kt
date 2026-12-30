@@ -184,6 +184,8 @@ class ChallengeActivity : WebScreen() {
         js("onHeard(${JSONArray(alts)})")
     }
 
+    override fun onSpeechEnd(id: String) = js("window.onSaid && onSaid(${q(id)})")
+
     override fun bridge(): Any = Bridge()
 
     inner class Bridge {
@@ -196,6 +198,8 @@ class ChallengeActivity : WebScreen() {
             .toString()
 
         @JavascriptInterface fun say(text: String) = this@ChallengeActivity.say(text)
+
+        @JavascriptInterface fun sayThen(text: String, id: String) = this@ChallengeActivity.say(text, id)
 
         @JavascriptInterface fun listen() = runOnUiThread { startListening() }
 
